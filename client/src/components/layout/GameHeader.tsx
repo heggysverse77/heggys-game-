@@ -128,7 +128,7 @@ export default function GameHeader({
                   maxWidth: 'clamp(80px, 20vw, 220px)',
                 }}
               >
-                {title || 'HeggyVerse'}
+                {title || 'Game Saloon'}
               </span>
             </div>
           </div>

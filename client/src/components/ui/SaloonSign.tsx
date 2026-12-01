@@ -1,7 +1,7 @@
 import { useId, type CSSProperties } from 'react';
 
 /**
- * HeggyVerse brand: a hanging saloon sign (wood plank, rope, brass rivets), drawn in SVG.
+ * Game Saloon brand: a hanging saloon sign (wood plank, rope, brass rivets), drawn in SVG.
  * `SaloonSign` is the full logo; `SaloonMark` is the compact square for headers and the favicon.
  */
 
@@ -30,7 +30,7 @@ export interface SaloonSignProps {
   title?: string;
 }
 
-export function SaloonSign({ width = 320, swing = false, className = '', style, title = 'HeggyVerse — ألعاب الصحاب' }: SaloonSignProps) {
+export function SaloonSign({ width = 320, swing = false, className = '', style, title = 'Game Saloon — ألعاب الصحاب' }: SaloonSignProps) {
   const id = useId().replace(/:/g, '');
   return (
     <svg
@@ -92,7 +92,9 @@ export function SaloonSign({ width = 320, swing = false, className = '', style, 
         y={132}
         textAnchor="middle"
         fontFamily="'Rye', 'Georgia', serif"
-        fontSize={44}
+        fontSize={40}
+        textLength={276}
+        lengthAdjust="spacingAndGlyphs"
         fill={BRASS_LIGHT}
         stroke={INK}
         strokeWidth={7}
@@ -100,7 +102,7 @@ export function SaloonSign({ width = 320, swing = false, className = '', style, 
         paintOrder="stroke"
         letterSpacing={1}
       >
-        HeggyVerse
+        Game Saloon
       </text>
 
       {/* subtitle between two stars */}
@@ -127,7 +129,7 @@ export function SaloonSign({ width = 320, swing = false, className = '', style, 
 export function SaloonMark({ size = 36, className = '', style }: { size?: number; className?: string; style?: CSSProperties }) {
   const id = useId().replace(/:/g, '');
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} role="img" aria-label="HeggyVerse" className={className} style={{ display: 'block', flexShrink: 0, ...style }}>
+    <svg viewBox="0 0 64 64" width={size} height={size} role="img" aria-label="Game Saloon" className={className} style={{ display: 'block', flexShrink: 0, ...style }}>
       <defs>
         <linearGradient id={`mwood${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={WOOD_LIGHT} />
@@ -149,7 +151,7 @@ export function SaloonMark({ size = 36, className = '', style }: { size?: number
         strokeWidth={4}
         paintOrder="stroke"
       >
-        HV
+        GS
       </text>
       <circle cx={11} cy={17} r={2.2} fill={BRASS_LIGHT} stroke={INK} strokeWidth={1} />
       <circle cx={53} cy={17} r={2.2} fill={BRASS_LIGHT} stroke={INK} strokeWidth={1} />

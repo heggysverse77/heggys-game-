@@ -123,7 +123,7 @@ export default function LobbyPage({ gameId, roomCode, onGameStarted, onLeave }: 
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'HeggyVerse — اعرف صاحبك!',
+          title: 'Game Saloon — تعالى العب معانا!',
           text: `ادخل معايا نلعب! كود الغرفة: ${roomCode}`,
           url,
         });

@@ -13,7 +13,7 @@ interface NavbarProps {
 
 export default function Navbar({
   logo,
-  title = 'HeggyVerse',
+  title = 'Game Saloon',
   roomCode,
   onCopyRoomCode,
   actions,

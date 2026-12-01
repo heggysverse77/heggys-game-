@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://a3raf-sa7bak.heggyverse.online/sitemap.xml
+Sitemap: https://game-saloon.heggyverse.online/sitemap.xml

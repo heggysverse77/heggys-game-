@@ -8,7 +8,7 @@
   <line x1="18" y1="1" x2="18" y2="10" stroke="#5C3317" stroke-width="3" stroke-linecap="round"/>
   <line x1="46" y1="1" x2="46" y2="10" stroke="#5C3317" stroke-width="3" stroke-linecap="round"/>
   <rect x="4" y="10" width="56" height="48" rx="9" fill="url(#w)" stroke="#1C1917" stroke-width="3"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="25" fill="#FDE68A" stroke="#1C1917" stroke-width="3.5" paint-order="stroke">HV</text>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="25" fill="#FDE68A" stroke="#1C1917" stroke-width="3.5" paint-order="stroke">GS</text>
   <circle cx="11" cy="17" r="2.4" fill="#FDE68A" stroke="#1C1917" stroke-width="1"/>
   <circle cx="53" cy="17" r="2.4" fill="#FDE68A" stroke="#1C1917" stroke-width="1"/>
 </svg>

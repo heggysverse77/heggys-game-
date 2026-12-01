@@ -234,7 +234,7 @@ export default function HomePage({ onEnterLobby, onJoinRoom, onPreviewDuel }: Ho
   return (
     <GameLayout>
       <GameHeader
-        title="HeggyVerse"
+        title="Game Saloon"
         onOpenProfile={isAuthenticated ? () => setProfileModalOpen(true) : undefined}
         onLogout={isAuthenticated ? logout : undefined}
       />

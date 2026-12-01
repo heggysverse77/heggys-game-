@@ -53,7 +53,7 @@ export default function MainLayout({
             fontSize: 12,
           }}
         >
-          <div className="hv-container">HeggyVerse — العب بصراحة، خمّن بذكاء</div>
+          <div className="hv-container">Game Saloon — ألعاب الصحاب</div>
         </footer>
       )}
     </div>
