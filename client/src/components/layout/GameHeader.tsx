@@ -1,3 +1,4 @@
+import { SaloonMark } from '../ui/SaloonSign';
 import { useState } from 'react';
 import { ArrowRight, LogOut, Volume2, VolumeX, Copy, Check } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
@@ -114,13 +115,7 @@ export default function GameHeader({
               </button>
             )}
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
-              <div className="relative [perspective:600px] cursor-pointer">
-                <img
-                  src="/images/logo.png?v=20260920b"
-                  alt="اعرف صاحبك"
-                  className="h-7 sm:h-9 w-auto object-contain shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] [transform-style:preserve-3d] hover:[transform:rotateY(180deg)_scale(1.15)] active:scale-95"
-                />
-              </div>
+              <SaloonMark size={34} />
               <span
                 style={{
                   fontWeight: 800,
@@ -133,7 +128,7 @@ export default function GameHeader({
                   maxWidth: 'clamp(80px, 20vw, 220px)',
                 }}
               >
-                {title || 'اعرف صاحبك'}
+                {title || 'HeggyVerse'}
               </span>
             </div>
           </div>

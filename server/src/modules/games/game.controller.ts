@@ -8,6 +8,14 @@ import {
   updateGameRoomSettings,
   getActiveDares,
 } from './game.service.js';
+import { isGameTypeAvailable, getGameCatalog } from '../hub/index.js';
+
+/**
+ * Controller: Handles GET /api/v1/games/types (Games Hub catalog - Public)
+ */
+export const getGameTypesHandler = (_req: Request, res: Response) => {
+  return res.status(200).json({ success: true, data: getGameCatalog() });
+};
 
 // Simple UUID v4 regex validator to prevent DB syntax errors on invalid params
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -30,6 +38,13 @@ export const createGameHandler = async (req: AuthenticatedRequest, res: Response
           field: e.path.join('.'),
           message: e.message,
         })),
+      });
+    }
+
+    if (!isGameTypeAvailable(parseResult.data.gameType)) {
+      return res.status(400).json({
+        error: 'GAME_TYPE_UNAVAILABLE',
+        message: 'This game is coming soon',
       });
     }
 

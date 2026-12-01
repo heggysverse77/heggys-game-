@@ -13,6 +13,8 @@ export interface TablePlayer {
   isDisabled?: boolean;
   statusText?: string;
   isAssignedInMatching?: boolean;
+  /** hide the "thinking" chip (e.g. players who just watch this turn) */
+  hideStatus?: boolean;
 }
 
 interface CircularGameTableProps {
@@ -219,7 +221,7 @@ export default function CircularGameTable({
                     <div className="absolute -top-1 -right-1 z-30 w-4.5 h-4.5 sm:w-6 sm:h-6 rounded-full bg-[#10B981] border-1.5 sm:border-2 border-[#1C1917] text-white flex items-center justify-center text-[10px] sm:text-xs font-black shadow-[1.5px_1.5px_0px_#1C1917] animate-[pop_0.2s_ease]">
                       <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3.5]" />
                     </div>
-                  ) : (
+                  ) : player.hideStatus ? null : (
                     /* 2. Still Thinking / Matching Poker Chip */
                     <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 z-30 px-1 sm:px-2 py-0.5 rounded-full bg-[#F59E0B] text-[#1C1917] border-1 border-[#1C1917] text-[8px] sm:text-[10px] font-display font-black shadow-[1px_1px_0px_#1C1917] flex items-center gap-0.5 sm:gap-1 animate-pulse whitespace-nowrap">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#1C1917] animate-ping shrink-0" />

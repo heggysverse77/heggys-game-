@@ -3,10 +3,34 @@ import GameLayout from '../components/layout/GameLayout';
 import GameHeader from '../components/layout/GameHeader';
 import { Spinner } from '../components/ui';
 import PhaseController from '../components/game/PhaseController';
+import type { ComponentType } from 'react';
+import LighterGame from '../games/lighter/LighterGame';
+import FakeAnswerGame from '../games/fake-answer/FakeAnswerGame';
+import DrawGuessGame from '../games/draw-guess/DrawGuessGame';
+import TriviaGame from '../games/trivia/TriviaGame';
+import VaultGame from '../games/vault/VaultGame';
+import DuelGame from '../games/duel/DuelGame';
+import GoldGame from '../games/gold/GoldGame';
+import WillGame from '../games/will/WillGame';
+import MapGame from '../games/map/MapGame';
+import { getCatalogEntry } from '../games/catalog';
 import { useGame } from '../hooks/useGame';
 import { useSocket } from '../hooks/useSocket';
 import { onAnswerStatuses } from '../socket/round.events';
 import { onGuessStatuses } from '../socket/game.events';
+
+/** Games Hub: screen component per game type (the classic game uses PhaseController). */
+const HUB_GAME_SCREENS: Record<string, ComponentType<{ gameId: string; onLeaveGame?: () => void }>> = {
+  lighter: LighterGame,
+  fake_answer: FakeAnswerGame,
+  draw_guess: DrawGuessGame,
+  trivia: TriviaGame,
+  vault: VaultGame,
+  duel: DuelGame,
+  gold: GoldGame,
+  will: WillGame,
+  map: MapGame,
+};
 
 interface GamePageProps {
   gameId: string;
@@ -43,6 +67,25 @@ export default function GamePage({ gameId, roomCode, onLeaveGame }: GamePageProp
       default:          return 'اعرف صاحبك';
     }
   };
+
+  // Games Hub: hub games render their own screens
+  const HubGame = game?.game_type ? HUB_GAME_SCREENS[game.game_type] : undefined;
+  if (HubGame) {
+    return (
+      <GameLayout>
+        <GameHeader
+          title={getCatalogEntry(game?.game_type).nameAr}
+          roomCode={roomCode}
+          onLeave={onLeaveGame}
+          leaveLabel="مغادرة"
+          onLogout={onLeaveGame}
+        />
+        <div className="hv-container" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', paddingBlock: 'clamp(6px, 1.5vw, 20px)' }}>
+          <HubGame gameId={gameId} onLeaveGame={onLeaveGame} />
+        </div>
+      </GameLayout>
+    );
+  }
 
   return (
     <GameLayout>

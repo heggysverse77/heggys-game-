@@ -1,5 +1,6 @@
 import { apiRequest } from './api';
 import type { Game, GamePlayer } from '../types';
+import { DEFAULT_GAME_TYPE, type GameTypeId } from '../games/catalog';
 
 export interface CreateGameOptions {
   totalRounds?: number;
@@ -7,6 +8,8 @@ export interface CreateGameOptions {
   matchingTimerSec?: number;
   dareEnabled?: boolean;
   maxPlayers?: number;
+  /** Games Hub: which game the room plays (chosen at creation only) */
+  gameType?: GameTypeId;
 }
 
 export interface CreateGameResponse {
@@ -39,6 +42,7 @@ export async function createRoom(opts: CreateGameOptions = {}): Promise<CreateGa
       matchingTimerSec: opts.matchingTimerSec ?? 45,
       dareEnabled: opts.dareEnabled ?? true,
       maxPlayers: opts.maxPlayers ?? 8,
+      gameType: opts.gameType ?? DEFAULT_GAME_TYPE,
     },
   });
   return res.data;

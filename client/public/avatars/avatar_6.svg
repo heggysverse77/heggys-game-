@@ -1,64 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
-  <defs>
-    <radialGradient id="desperado_bg" cx="50%" cy="40%" r="65%">
-      <stop offset="0%" stop-color="#FEF08A" />
-      <stop offset="60%" stop-color="#CA8A04" />
-      <stop offset="100%" stop-color="#451A03" />
-    </radialGradient>
-    <linearGradient id="bandana_mask" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#DC2626" />
-      <stop offset="100%" stop-color="#7F1D1D" />
-    </linearGradient>
-  </defs>
-
-  <!-- Outer Circle -->
-  <circle cx="150" cy="150" r="142" fill="url(#desperado_bg)" stroke="#1A1A1A" stroke-width="8" />
-  <circle cx="150" cy="150" r="133" fill="none" stroke="#F59E0B" stroke-width="3" opacity="0.6" />
-
-  <g clip-path="url(#dpClip)">
-    <clipPath id="dpClip">
-      <circle cx="150" cy="150" r="138" />
-    </clipPath>
-
-    <!-- Dark Outlaw Coat & Bandolier -->
-    <path d="M 40 300 C 50 215, 95 200, 150 200 C 205 200, 250 215, 260 300 Z" fill="#18181B" stroke="#1A1A1A" stroke-width="6" />
-    <!-- Bullet Bandolier Sash -->
-    <path d="M 70 200 L 230 300" stroke="#78350F" stroke-width="18" />
-    <rect x="90" y="206" width="10" height="8" rx="2" fill="#F59E0B" stroke="#1A1A1A" stroke-width="1.5" transform="rotate(32 95 210)" />
-    <rect x="120" y="224" width="10" height="8" rx="2" fill="#F59E0B" stroke="#1A1A1A" stroke-width="1.5" transform="rotate(32 125 228)" />
-    <rect x="150" y="243" width="10" height="8" rx="2" fill="#F59E0B" stroke="#1A1A1A" stroke-width="1.5" transform="rotate(32 155 247)" />
-    <rect x="180" y="261" width="10" height="8" rx="2" fill="#F59E0B" stroke="#1A1A1A" stroke-width="1.5" transform="rotate(32 185 265)" />
-
-    <!-- Face Base -->
-    <path d="M 110 100 C 110 75, 190 75, 190 100 C 190 140, 175 165, 150 168 C 125 165, 110 140, 110 100 Z" fill="#FCEADE" stroke="#1A1A1A" stroke-width="5" />
-
-    <!-- Piercing Intense Eyes -->
-    <ellipse cx="128" cy="122" rx="9" ry="6" fill="#FFF" stroke="#1A1A1A" stroke-width="3.5" />
-    <circle cx="130" cy="122" r="4" fill="#1A1A1A" />
-    <circle cx="132" cy="120" r="1.5" fill="#FFF" />
-
-    <ellipse cx="172" cy="122" rx="9" ry="6" fill="#FFF" stroke="#1A1A1A" stroke-width="3.5" />
-    <circle cx="170" cy="122" r="4" fill="#1A1A1A" />
-    <circle cx="172" cy="120" r="1.5" fill="#FFF" />
-
-    <!-- Aggressive Eyebrows -->
-    <path d="M 116 112 L 140 118" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" />
-    <path d="M 184 112 L 160 118" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" />
-
-    <!-- Outlaw Face Bandana / Mask covering nose and mouth 🌵 -->
-    <path d="M 105 136 C 120 130, 180 130, 195 136 L 180 230 L 150 245 L 120 230 Z" fill="url(#bandana_mask)" stroke="#1A1A1A" stroke-width="5" />
-    <!-- Bandana Fold Details & Paisley -->
-    <path d="M 115 155 Q 150 170 185 155" stroke="#991B1B" stroke-width="3" fill="none" />
-    <path d="M 125 180 Q 150 195 175 180" stroke="#991B1B" stroke-width="3" fill="none" />
-    <circle cx="150" cy="170" r="3" fill="#FEF08A" opacity="0.7" />
-    <circle cx="138" cy="195" r="3" fill="#FEF08A" opacity="0.7" />
-    <circle cx="162" cy="195" r="3" fill="#FEF08A" opacity="0.7" />
-
-    <!-- Low Black Cowboy Hat covering brow -->
-    <path d="M 105 75 C 105 25, 120 20, 150 25 C 180 20, 195 25, 195 75 Z" fill="#18181B" stroke="#1A1A1A" stroke-width="6" />
-    <path d="M 45 78 C 80 52, 220 52, 255 78 C 240 90, 60 90, 45 78 Z" fill="#18181B" stroke="#1A1A1A" stroke-width="6" />
-    <path d="M 105 72 Q 150 78 195 72" stroke="#451A03" stroke-width="6" fill="none" />
-  </g>
-
-  <circle cx="150" cy="150" r="142" fill="none" stroke="#1A1A1A" stroke-width="8" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="300" height="300">
+  <defs><clipPath id="c"><circle cx="50" cy="50" r="46"/></clipPath>
+  <radialGradient id="g" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="100%" stop-color="#000000" stop-opacity="0.18"/></radialGradient></defs>
+  <circle cx="50" cy="50" r="48" fill="#B91C1C"/>
+  <circle cx="50" cy="50" r="48" fill="url(#g)"/>
+  <circle cx="50" cy="50" r="41.5" fill="none" stroke="#FFF8EB" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="3 3"/>
+  
+  <g stroke="#1C1917" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M35 60 C34 44 38 32 44 31 C47 31 48 35 50 35 C52 35 53 31 56 31 C62 32 66 44 65 60 Z" fill="#1C1917"/>
+        <path d="M17 56 C27 66 73 66 83 56 C80 68 65 74 50 74 C35 74 20 68 17 56 Z" fill="#1C1917"/></g>
+  <g>
+        <path d="M35 60 C34 44 38 32 44 31 C47 31 48 35 50 35 C52 35 53 31 56 31 C62 32 66 44 65 60 Z" fill="#E7C08A"/>
+        <path d="M17 56 C27 66 73 66 83 56 C80 68 65 74 50 74 C35 74 20 68 17 56 Z" fill="#E7C08A"/></g><path d="M35.4 51 L64.6 51 L64.9 58 L35.1 58 Z" fill="#1C1917"/>
+       <polygon points="50.00,50.90 50.94,53.21 53.42,53.39 51.52,54.99 52.12,57.41 50.00,56.10 47.88,57.41 48.48,54.99 46.58,53.39 49.06,53.21" fill="#F2C14E"/>
+       <path d="M50 35 L50 44" stroke="#A16207" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="48" fill="none" stroke="#1C1917" stroke-width="3"/>
 </svg>

@@ -32,6 +32,7 @@ export interface Game {
   answering_timer_sec: number;
   matching_timer_sec: number;
   dare_enabled: boolean;
+  game_type?: string;
 }
 
 export interface GamePlayer {

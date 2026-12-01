@@ -5,12 +5,15 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
+    "dev:local": "tsx watch --env-file=.env.local src/server.ts",
+    "db:local": "node scripts/e2e/setup-db.mjs . heggy_game_local",
     "build": "tsc",
     "start": "node dist/server.js",
     "migrate": "tsx src/scripts/migrate.ts",
     "seed": "tsx src/scripts/seed.ts",
     "test:db": "tsx src/scripts/test-db.ts",
-    "bots": "tsx src/scripts/simulate-bots.ts"
+    "bots": "tsx src/scripts/simulate-bots.ts",
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "cors": "^2.8.5",

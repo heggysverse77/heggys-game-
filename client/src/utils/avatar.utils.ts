@@ -1,3 +1,5 @@
+const AVATAR_COUNT = 12;
+
 export function avatarPath(avatarId?: string): string {
   if (!avatarId) return '/avatars/avatar_1.svg';
   if (avatarId.startsWith('/') || avatarId.startsWith('http')) return avatarId;
@@ -32,9 +34,9 @@ export function avatarPath(avatarId?: string): string {
 
   const match = avatarId.match(/\d+/);
   const num = match ? parseInt(match[0], 10) : 1;
-  const clamped = Math.max(1, Math.min(10, num));
+  const clamped = Math.max(1, Math.min(AVATAR_COUNT, num));
   
-  // All 10 avatars are unified Western vector characters (SVG)
+  // Western badges (SVG), see AVATAR_LIST
   return `/avatars/avatar_${clamped}.svg`;
 }
 
@@ -46,16 +48,18 @@ export interface AvatarMeta {
 }
 
 export const AVATAR_LIST: AvatarMeta[] = [
-  { id: 'avatar_1', name: 'الخارج عن القانون 🕶️🚬', category: 'أبطال الغرب الأمريكي', emoji: '🕶️' },
-  { id: 'avatar_2', name: 'الشريف 🤠⭐', category: 'أبطال الغرب الأمريكي', emoji: '⭐' },
-  { id: 'avatar_3', name: 'القناص 🎯🔫', category: 'أبطال الغرب الأمريكي', emoji: '🎯' },
-  { id: 'avatar_4', name: 'الفارسة 🐎🏜️', category: 'أبطال الغرب الأمريكي', emoji: '🐎' },
-  { id: 'avatar_5', name: 'المقامر 🃏💰', category: 'أبطال الغرب الأمريكي', emoji: '🃏' },
-  { id: 'avatar_6', name: 'الملثم 🦹‍♂️🌵', category: 'أبطال الغرب الأمريكي', emoji: '🌵' },
-  { id: 'avatar_7', name: 'المتعقب 🦅🏹', category: 'أبطال الغرب الأمريكي', emoji: '🦅' },
-  { id: 'avatar_8', name: 'أميرة الصالون 👑💃', category: 'أبطال الغرب الأمريكي', emoji: '👑' },
-  { id: 'avatar_9', name: 'صائد الجوائز 💀⚡', category: 'أبطال الغرب الأمريكي', emoji: '💀' },
-  { id: 'avatar_10', name: 'المنقب العجوز ⛏️🪙', category: 'أبطال الغرب الأمريكي', emoji: '⛏️' },
+  { id: 'avatar_1', name: 'نجمة الشريف', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_2', name: 'حدوة الحصان', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_3', name: 'الصبارة', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_4', name: 'جمجمة الثور', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_5', name: 'ساقية المسدس', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_6', name: 'القبعة', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_7', name: 'شمس الصحرا', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_8', name: 'الآس البستوني', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_9', name: 'اللاسو', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_10', name: 'فيشة البوكر', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_11', name: 'الريشة', category: 'شارات ويسترن', emoji: '' },
+  { id: 'avatar_12', name: 'قمر الجبل', category: 'شارات ويسترن', emoji: '' },
 ];
 
 /** List of all available avatar IDs */

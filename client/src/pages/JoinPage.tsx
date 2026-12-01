@@ -318,7 +318,7 @@ export default function JoinPage({ onJoined, onBack }: JoinPageProps) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <Sparkles style={{ width: 16, height: 16, color: '#F59E0B' }} />
                       <span style={{ fontSize: 13, fontWeight: 800, color: '#1C1917' }}>
-                        اختر شخصيتك واكتب اسمك للانضمام فوراً:
+                        اختار شارتك واكتب اسمك وادخل:
                       </span>
                     </div>
 

@@ -12,6 +12,7 @@ import {
   updateGameRoomSettings,
 } from '../modules/games/game.service.js';
 import { pool } from '../config/db.js';
+import { startPluginGameIfAny } from '../modules/hub/index.js';
 import {
   getRoundAnswerStatuses,
   startMatchingPhase,
@@ -123,7 +124,11 @@ export const registerLobbyHandlers = (io: Server, socket: AuthenticatedSocket) =
       });
 
       let currentRoundData: any = null;
-      if (game.status === 'IN_PROGRESS') {
+      // Hub games other than the classic one restore their own state (e.g. MOST_LIKELY:GET_STATE)
+      const isClassicGame = !game.game_type || game.game_type === 'heggy_classic';
+      if (!isClassicGame) {
+        // nothing to load here
+      } else if (game.status === 'IN_PROGRESS') {
         const roundRes = await pool.query(
           'SELECT * FROM game_rounds WHERE game_id = $1 ORDER BY round_number DESC LIMIT 1;',
           [gameId]
@@ -370,6 +375,16 @@ export const registerLobbyHandlers = (io: Server, socket: AuthenticatedSocket) =
 
       // 5. Try auto-starting a brand new game session immediately with all players
       try {
+        // Games Hub: non-classic games reset their own state (games.state) and restart themselves
+        await pool.query("UPDATE games SET state = '{}'::jsonb WHERE id = $1;", [gameId]);
+        const handledByPlugin = await startPluginGameIfAny(game.game_type, {
+          io,
+          gameId,
+          hostUserId: user.userId,
+          hostUsername: user.username,
+        });
+        if (handledByPlugin) return;
+
         const result = await startGameSession(gameId, user.userId);
         const answerStatuses = await getRoundAnswerStatuses(result.round.id, gameId);
         const updatedPlayers = await getGamePlayersWithAvatars(gameId);

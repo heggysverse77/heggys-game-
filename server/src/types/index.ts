@@ -34,6 +34,8 @@ export interface Game {
   answering_timer_sec: number;
   matching_timer_sec: number;
   dare_enabled: boolean;
+  game_type: string;
+  state: Record<string, unknown>;
   created_at: Date;
   finished_at?: Date;
 }

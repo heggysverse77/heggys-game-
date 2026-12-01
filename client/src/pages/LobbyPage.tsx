@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Settings2, UsersRound, Share2, Crown, Play, Copy, Check, LogOut, Bot } from 'lucide-react';
+import { Settings2, UsersRound, Share2, Crown, Play, Copy, Check, LogOut } from 'lucide-react';
 import GameLayout from '../components/layout/GameLayout';
 import GameHeader from '../components/layout/GameHeader';
 import { Avatar } from '../components/ui';
@@ -17,11 +17,12 @@ import {
   emitUpdateSettings,
   onSettingsUpdated,
   emitJoinRoom,
-  emitAddBot,
-  emitRemoveBot,
   emitKickPlayer,
   emitTransferHost,
+  emitAddBot,
 } from '../socket/lobby.events';
+import { getCatalogEntry } from '../games/catalog';
+import { GAME_SETUP } from '../games/setup';
 import { onRoundStart } from '../socket/round.events';
 import { updateGameSettings, getRoomById, type CreateGameOptions } from '../services/game.service';
 
@@ -65,7 +66,13 @@ export default function LobbyPage({ gameId, roomCode, onGameStarted, onLeave }: 
     }
   }, [game, gameId, dispatch, user]);
 
-  const minPlayers = 2;
+  // Games Hub: each game has its own minimum (e.g. ادي الولاعة needs 3)
+  const hubGame = getCatalogEntry(game?.game_type);
+  const lengthOptions = GAME_SETUP[hubGame.id].length?.options ?? [];
+  const lengthLabel = lengthOptions.length
+    ? (lengthOptions.find((o) => o.rounds === game?.total_rounds) ?? null)?.label ?? `${game?.total_rounds ?? 5} جولات`
+    : '';
+  const minPlayers = hubGame.minPlayers;
   const maxPlayers = game?.max_players ?? 8;
   const canStart = players.length >= minPlayers;
   const remaining = Math.max(0, minPlayers - players.length);
@@ -89,7 +96,7 @@ export default function LobbyPage({ gameId, roomCode, onGameStarted, onLeave }: 
     };
   }, [dispatch, play, onGameStarted, showToast]);
 
-  const handleSaveSettings = async (opts: CreateGameOptions) => {
+  const handleSaveSettings = async ({ gameType: _gameType, ...opts }: CreateGameOptions) => {
     setIsUpdatingSettings(true);
     try {
       const updated = await updateGameSettings(gameId, opts);
@@ -129,31 +136,6 @@ export default function LobbyPage({ gameId, roomCode, onGameStarted, onLeave }: 
     showToast({ message: 'تم نسخ رابط الغرفة', type: 'success' });
   };
 
-  const hasBots = players.some(
-    (p: any) =>
-      p.nickname?.includes('🤖') ||
-      p.nickname?.includes('🦅') ||
-      p.nickname?.includes('⚽') ||
-      p.nickname?.includes('🌯') ||
-      p.nickname?.includes('🍅') ||
-      p.nickname?.includes('🧐') ||
-      p.nickname?.includes('🕵️') ||
-      p.isBot
-  );
-
-  const handleAddBot = () => {
-    if (players.length >= maxPlayers) {
-      showToast({ message: 'الغرفة ممتلئة بالكامل', type: 'warn' });
-      return;
-    }
-    emitAddBot({ gameId });
-    showToast({ message: 'تمت إضافة بوت للعبة 🤖', type: 'success' });
-  };
-
-  const handleRemoveBot = () => {
-    emitRemoveBot({ gameId });
-    showToast({ message: 'تم حذف البوت', type: 'info' });
-  };
 
   const handleKickPlayer = (targetPlayerId: string, nickname: string) => {
     if (!confirm(`هل أنت متأكد من طرد اللاعب "${nickname}" من الغرفة؟`)) return;
@@ -196,7 +178,7 @@ export default function LobbyPage({ gameId, roomCode, onGameStarted, onLeave }: 
                 {roomCode}
               </button>
               <p style={{ margin: '4px 0 0', fontSize: 13, color: '#555555', fontWeight: 600 }}>
-                {players.length} / {maxPlayers} لاعبين • {game?.total_rounds ?? 5} جولات
+                {players.length} / {maxPlayers} لاعبين{lengthLabel ? ` • ${lengthLabel}` : ''}
               </p>
             </div>
             <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
@@ -227,45 +209,33 @@ export default function LobbyPage({ gameId, roomCode, onGameStarted, onLeave }: 
               <UsersRound style={{ width: 20, height: 20, color: '#33A9AC' }} />
               اللاعبون ({players.length})
             </h2>
-            {isHost && (
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                <button
-                  type="button"
-                  onClick={handleAddBot}
-                  disabled={players.length >= maxPlayers}
-                  style={{
-                    display: 'inline-flex', alignItems: 'center', gap: 6,
-                    padding: '6px 14px', borderRadius: 9999,
-                    background: '#FFF0D4', border: '2px solid #1A1A1A',
-                    boxShadow: '2px 2px 0px #1A1A1A', color: '#1A1A1A',
-                    fontSize: 13, fontWeight: 800, cursor: 'pointer',
-                    transition: 'all 0.15s ease',
-                  }}
-                  title="إضافة بوت للاختبار"
-                >
-                  <Bot style={{ width: 16, height: 16, color: '#F86041' }} />
-                  + إضافة بوت 🤖
-                </button>
-                {hasBots && (
-                  <button
-                    type="button"
-                    onClick={handleRemoveBot}
-                    style={{
-                      display: 'inline-flex', alignItems: 'center', gap: 4,
-                      padding: '6px 12px', borderRadius: 9999,
-                      background: '#FFE5E5', border: '2px solid #1A1A1A',
-                      boxShadow: '2px 2px 0px #1A1A1A', color: '#D32F2F',
-                      fontSize: 12, fontWeight: 800, cursor: 'pointer',
-                      transition: 'all 0.15s ease',
-                    }}
-                    title="حذف بوت"
-                  >
-                    - حذف بوت
-                  </button>
-                )}
-              </div>
+            {/* Local testing only: never shown in the live (production) build */}
+            {import.meta.env.DEV && isHost && (
+              <button
+                type="button"
+                onClick={() => emitAddBot({ gameId })}
+                disabled={players.length >= maxPlayers}
+                title="بيظهر بس وإنت بتجرّب على جهازك"
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: 9999,
+                  border: '2px dashed #1A1A1A',
+                  background: '#FFF0D4',
+                  fontSize: 12,
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                  fontFamily: 'inherit',
+                }}
+              >
+                + بوت للتجربة
+              </button>
             )}
           </div>
+          <p style={{ margin: '0 0 12px', fontSize: 13, fontWeight: 800, color: '#4B5563', display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span className="font-mono" style={{ fontWeight: 900, color: '#1C1917' }}>{hubGame.card.rank}</span>
+            <span style={{ color: hubGame.card.suitColor }}>{hubGame.card.suit}</span>
+            {hubGame.nameAr}: محتاجة {minPlayers} لاعبين على الأقل
+          </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {players.map((p: any) => {
               const isHostPlayer = Boolean(p.is_host ?? p.isHost ?? (game?.host_user_id === (p.user_id || p.userId)));
@@ -405,7 +375,7 @@ export default function LobbyPage({ gameId, roomCode, onGameStarted, onLeave }: 
           totalRounds: game?.total_rounds,
           maxPlayers: game?.max_players,
         }}
-        title="إعدادات الغرفة"
+        gameType={game?.game_type}
         submitLabel="حفظ التعديلات"
         isLoading={isUpdatingSettings}
       />

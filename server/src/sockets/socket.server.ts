@@ -3,6 +3,7 @@ import { Server } from 'socket.io';
 import { verifyToken } from '../utils/jwt.utils.js';
 import { registerLobbyHandlers, AuthenticatedSocket } from './lobby.handler.js';
 import { registerRoundHandlers } from './round.handler.js';
+import { getAllGameDefinitions } from '../modules/hub/index.js';
 
 let io: Server | null = null;
 
@@ -49,6 +50,11 @@ export const initSocketServer = (httpServer: HttpServer): Server => {
     // Register module socket event handlers
     registerLobbyHandlers(io!, socket);
     registerRoundHandlers(io!, socket);
+
+    // Games Hub: each game registers its own socket events
+    for (const game of getAllGameDefinitions()) {
+      game.registerSocketHandlers?.(io!, socket);
+    }
   });
 
   return io;

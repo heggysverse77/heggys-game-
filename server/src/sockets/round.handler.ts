@@ -1,8 +1,11 @@
 import { Server } from 'socket.io';
 import { AuthenticatedSocket } from './lobby.handler.js';
+import { NLP_CONFIG } from '../utils/arabic.nlp.js';
+import { startPluginGameIfAny } from '../modules/hub/index.js';
 import {
   startGameSession,
   submitRoundAnswer,
+  submitPlaceholderAnswer,
   getRoundAnswerStatuses,
   startMatchingPhase,
   submitPlayerGuesses,
@@ -61,7 +64,7 @@ export const scheduleAnsweringTimer = (
       for (let i = 0; i < missingPlayersRes.rows.length; i++) {
         const pId = missingPlayersRes.rows[i].id;
         try {
-          await submitRoundAnswer(roundId, pId, `لا توجد إجابة ${i + 1}`);
+          await submitPlaceholderAnswer(roundId, pId, `لا توجد إجابة ${i + 1}`);
         } catch (e) {
           console.warn(`Could not auto-submit placeholder answer for player ${pId}:`, e);
         }
@@ -199,7 +202,17 @@ export const registerRoundHandlers = (io: Server, socket: AuthenticatedSocket) =
         return socket.emit('GAME:ERROR', { message: 'Game ID is required' });
       }
 
-      // Start game session in DB
+      // Games Hub: non-classic game types run their own start flow
+      const typeRes = await pool.query('SELECT game_type FROM games WHERE id = $1;', [gameId]);
+      const handledByPlugin = await startPluginGameIfAny(typeRes.rows[0]?.game_type, {
+        io,
+        gameId,
+        hostUserId: user.userId,
+        hostUsername: user.username,
+      });
+      if (handledByPlugin) return;
+
+      // Start game session in DB (classic game)
       const result = await startGameSession(gameId, user.userId);
       const roomChannel = `game_${gameId}`;
 
@@ -267,8 +280,14 @@ export const registerRoundHandlers = (io: Server, socket: AuthenticatedSocket) =
     async (payload: { gameId: string; roundId: string; text: string }) => {
       try {
         const { gameId, roundId, text } = payload;
-        if (!gameId || !roundId || !text?.trim()) {
+        if (!gameId || !roundId || typeof text !== 'string' || !text.trim()) {
           return socket.emit('ROUND:ERROR', { message: 'Invalid answer submission data' });
+        }
+        if (text.trim().length > NLP_CONFIG.MAX_ANSWER_LENGTH) {
+          return socket.emit('ROUND:ERROR', {
+            code: 'ANSWER_TOO_LONG',
+            message: `الإجابة طويلة أوي، الحد الأقصى ${NLP_CONFIG.MAX_ANSWER_LENGTH} حرف`,
+          });
         }
 
         // 1. Get player's game_player_id for this game
@@ -322,6 +341,12 @@ export const registerRoundHandlers = (io: Server, socket: AuthenticatedSocket) =
           return socket.emit('ROUND:ERROR', {
             code: 'ANSWER_ALREADY_TAKEN',
             message: 'الإجابة دي اتاخدت بالفعل من صديق تاني 😅 اختار إجابة تانية!',
+          });
+        }
+        if (error.message === 'EMPTY_ANSWER') {
+          return socket.emit('ROUND:ERROR', {
+            code: 'EMPTY_ANSWER',
+            message: 'اكتب إجابة الأول ✍️',
           });
         }
         socket.emit('ROUND:ERROR', { message: 'Failed to submit answer' });

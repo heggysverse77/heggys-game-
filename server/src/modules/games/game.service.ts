@@ -41,9 +41,9 @@ export const createGameRoom = async (
     const insertGameQuery = `
       INSERT INTO games (
         room_code, host_user_id, total_rounds, max_players,
-        answering_timer_sec, matching_timer_sec, dare_enabled
+        answering_timer_sec, matching_timer_sec, dare_enabled, game_type
       )
-      VALUES ($1, $2, $3, $4, $5, $6, $7)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
       RETURNING *;
     `;
 
@@ -55,6 +55,7 @@ export const createGameRoom = async (
       settings.answeringTimerSec,
       settings.matchingTimerSec,
       settings.dareEnabled,
+      settings.gameType,
     ]);
 
     const game: Game = gameRes.rows[0];
@@ -92,7 +93,7 @@ export const getGameByRoomCode = async (roomCode: string) => {
   const cleanCode = roomCode.trim().toUpperCase();
   const query = `
     SELECT 
-      g.id, g.room_code, g.status, g.max_players, g.min_players,
+      g.id, g.room_code, g.status, g.max_players, g.min_players, g.game_type,
       COUNT(gp.id)::int AS current_players
     FROM games g
     LEFT JOIN game_players gp ON g.id = gp.game_id AND gp.status != 'KICKED'
@@ -115,6 +116,7 @@ export const getGameByRoomCode = async (roomCode: string) => {
   return {
     gameId: row.id,
     roomCode: row.room_code,
+    gameType: row.game_type,
     status: row.status,
     currentPlayers: row.current_players,
     maxPlayers: row.max_players,

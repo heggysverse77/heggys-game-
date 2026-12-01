@@ -4,6 +4,7 @@ import { normalizeArabicText } from '../../utils/arabic.nlp.js';
 import {
   resolveCanonicalAnswer,
   isCanonicalAnswerTakenInRound,
+  SKIP_KEY_PREFIX,
 } from './canonical.service.js';
 
 export interface PlayerAnswerStatus {
@@ -172,39 +173,76 @@ export const submitRoundAnswer = async (
     throw new Error('EMPTY_ANSWER');
   }
 
-  // 2. Check if this Canonical Answer is already claimed by another player in this round
-  const isTaken = await isCanonicalAnswerTakenInRound(
-    roundId,
-    resolution.canonicalKey,
-    gamePlayerId,
-    rawText
-  );
+  // 2 + 3. Check uniqueness and save inside one transaction, serialized per round with an
+  // advisory lock, so two near-identical answers submitted at the same moment can't both pass.
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('SELECT pg_advisory_xact_lock(hashtext($1));', [roundId]);
 
-  if (isTaken) {
-    throw new Error('ANSWER_ALREADY_TAKEN');
+    const isTaken = await isCanonicalAnswerTakenInRound(
+      roundId,
+      resolution.canonicalKey,
+      gamePlayerId,
+      rawText,
+      client
+    );
+
+    if (isTaken) {
+      throw new Error('ANSWER_ALREADY_TAKEN');
+    }
+
+    const result = await client.query(UPSERT_ANSWER_SQL, [
+      roundId,
+      gamePlayerId,
+      rawText.trim(),
+      resolution.normalizedText,
+      resolution.canonicalKey,
+    ]);
+
+    await client.query('COMMIT');
+    return result.rows[0];
+  } catch (err: any) {
+    await client.query('ROLLBACK').catch(() => {});
+    // unique_round_canonical_key violation => same canonical answer as someone else
+    if (err?.code === '23505') {
+      throw new Error('ANSWER_ALREADY_TAKEN');
+    }
+    throw err;
+  } finally {
+    client.release();
   }
+};
 
-  // 3. Save unique answer into round_answers
-  const query = `
-    INSERT INTO round_answers (round_id, game_player_id, raw_text, normalized_text, canonical_key)
-    VALUES ($1, $2, $3, $4, $5)
-    ON CONFLICT (round_id, game_player_id)
-    DO UPDATE SET 
-      raw_text = EXCLUDED.raw_text,
-      normalized_text = EXCLUDED.normalized_text,
-      canonical_key = EXCLUDED.canonical_key,
-      submitted_at = CURRENT_TIMESTAMP
-    RETURNING *;
-  `;
+const UPSERT_ANSWER_SQL = `
+  INSERT INTO round_answers (round_id, game_player_id, raw_text, normalized_text, canonical_key)
+  VALUES ($1, $2, $3, $4, $5)
+  ON CONFLICT (round_id, game_player_id)
+  DO UPDATE SET
+    raw_text = EXCLUDED.raw_text,
+    normalized_text = EXCLUDED.normalized_text,
+    canonical_key = EXCLUDED.canonical_key,
+    submitted_at = CURRENT_TIMESTAMP
+  RETURNING *;
+`;
 
-  const result = await pool.query(query, [
-    roundId,
-    gamePlayerId,
-    rawText.trim(),
-    resolution.normalizedText,
-    resolution.canonicalKey,
-  ]);
-
+/**
+ * Saves a "no answer" placeholder for a player who ran out of time.
+ * Skips the duplicate check entirely and uses a per-player canonical key, so placeholders
+ * never block each other or block real answers.
+ */
+export const submitPlaceholderAnswer = async (
+  roundId: string,
+  gamePlayerId: string,
+  text: string
+) => {
+  const result = await pool.query(
+    `INSERT INTO round_answers (round_id, game_player_id, raw_text, normalized_text, canonical_key)
+     VALUES ($1, $2, $3, $4, $5)
+     ON CONFLICT (round_id, game_player_id) DO NOTHING
+     RETURNING *;`,
+    [roundId, gamePlayerId, text, normalizeArabicText(text), `${SKIP_KEY_PREFIX}${gamePlayerId}`]
+  );
   return result.rows[0];
 };
 

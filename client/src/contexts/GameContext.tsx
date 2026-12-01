@@ -73,6 +73,7 @@ interface GameState {
 type GameAction =
   | { type: 'GAME_JOINED';       game: Game; players: GamePlayer[]; myPlayerId: string }
   | { type: 'GAME_SETTINGS_UPDATED'; game: Game }
+  | { type: 'GAME_STATUS_CHANGED'; status: Game['status']; gameType?: string }
   | { type: 'SET_PHASE';         phase: GamePhase }
   | { type: 'PLAYERS_UPDATED';   players: GamePlayer[] }
   | { type: 'ROUND_STARTED';     roundId: string; roundNumber: number; question: Question; timer: number }
@@ -129,6 +130,17 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 
     case 'GAME_SETTINGS_UPDATED':
       return { ...state, game: action.game };
+
+    case 'GAME_STATUS_CHANGED':
+      if (!state.game) return state;
+      return {
+        ...state,
+        game: {
+          ...state.game,
+          status: action.status,
+          game_type: action.gameType ?? state.game.game_type,
+        },
+      };
 
     case 'SET_PHASE':
       return { ...state, phase: action.phase };

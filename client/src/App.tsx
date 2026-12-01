@@ -300,8 +300,16 @@ function InnerApp() {
       console.warn('⚠️ [App] GAME:ERROR received:', payload);
       showToast({ message: payload.message || 'حدث خطأ في اللعبة', type: 'error' });
     };
+    // Games Hub: hub games (other than the classic one) announce their start with GAME:STARTED
+    const onHubGameStarted = (payload: { gameId: string; status: 'IN_PROGRESS'; gameType?: string }) => {
+      if (!payload.gameType || payload.gameType === 'heggy_classic') return;
+      dispatch({ type: 'GAME_STATUS_CHANGED', status: payload.status, gameType: payload.gameType });
+      setPage('game');
+    };
+
     socket.on('LOBBY:ERROR', onLobbyError);
     socket.on('GAME:ERROR', onGameError);
+    socket.on('GAME:STARTED', onHubGameStarted);
 
     return () => {
       offRoundStart();
@@ -316,6 +324,7 @@ function InnerApp() {
       offHostTransferred();
       socket.off('LOBBY:ERROR', onLobbyError);
       socket.off('GAME:ERROR', onGameError);
+      socket.off('GAME:STARTED', onHubGameStarted);
     };
   }, [socket, dispatch, user, room?.gameId]);
 

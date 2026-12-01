@@ -1,7 +1,8 @@
 import http from 'http';
 import dotenv from 'dotenv';
 import app from './app.js';
-import { testDbConnection } from './config/db.js';
+import { testDbConnection, ensureSchemaUpgrades } from './config/db.js';
+import './modules/hub/index.js';
 import { initSocketServer } from './sockets/socket.server.js';
 import { startDatabaseCleanupSchedule } from './utils/cleanup.service.js';
 
@@ -20,6 +21,7 @@ const startServer = async () => {
   try {
     // 1. Test database connection pool
     await testDbConnection();
+    await ensureSchemaUpgrades();
 
     // 2. Start automated maintenance schedule
     startDatabaseCleanupSchedule();

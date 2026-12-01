@@ -6,9 +6,13 @@ import {
   getGameByIdHandler,
   updateGameSettingsHandler,
   getDaresPreviewHandler,
+  getGameTypesHandler,
 } from './game.controller.js';
 
 const router = Router();
+
+// GET /api/v1/games/types (Games Hub catalog)
+router.get('/types', getGameTypesHandler);
 
 // GET /api/v1/games/dares/preview (Fetch dare cards list)
 router.get('/dares/preview', getDaresPreviewHandler);

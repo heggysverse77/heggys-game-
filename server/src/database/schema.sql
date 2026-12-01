@@ -33,6 +33,8 @@ CREATE TABLE games (
     answering_timer_sec INT DEFAULT 30,
     matching_timer_sec INT DEFAULT 45,
     dare_enabled BOOLEAN DEFAULT true,
+    game_type VARCHAR(40) NOT NULL DEFAULT 'heggy_classic',
+    state JSONB NOT NULL DEFAULT '{}'::jsonb,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     finished_at TIMESTAMP WITH TIME ZONE
 );

@@ -1,3 +1,4 @@
+import { SaloonSign } from './SaloonSign';
 import { useState, useEffect } from 'react';
 
 interface AppLoadingSplashProps {
@@ -322,12 +323,7 @@ export default function AppLoadingSplash({
                 WebkitBackfaceVisibility: 'hidden',
               }}
             >
-              <img
-                src="/images/logo.png?v=20260920b"
-                alt="اعرف صاحبك وعلم عليه"
-                className="w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 object-contain splash-logo-depth select-none pointer-events-none"
-                loading="eager"
-              />
+              <SaloonSign width="min(360px, 82vw)" className="splash-logo-depth select-none pointer-events-none" />
             </div>
 
             {/* Back Face (Oriented right-side up when card flips 180° vertically) */}
@@ -339,12 +335,7 @@ export default function AppLoadingSplash({
                 WebkitBackfaceVisibility: 'hidden',
               }}
             >
-              <img
-                src="/images/logo.png?v=20260920b"
-                alt="اعرف صاحبك وعلم عليه"
-                className="w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 object-contain splash-logo-depth select-none pointer-events-none"
-                loading="eager"
-              />
+              <SaloonSign width="min(360px, 82vw)" className="splash-logo-depth select-none pointer-events-none" />
             </div>
           </div>
 

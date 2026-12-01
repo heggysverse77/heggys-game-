@@ -58,7 +58,7 @@ export default function UserProfileModal({ isOpen, onClose, onLogout, gameId }: 
     setSaving(true);
     try {
       await updateProfile(trimmed, avatarId, gameId);
-      showToast({ message: 'تم حفظ تعديلات شخصيتك بنجاح', type: 'success' });
+      showToast({ message: 'اتحفظت التعديلات', type: 'success' });
       onClose();
     } catch {
       showToast({ message: 'حدث خطأ أثناء حفظ التعديلات', type: 'error' });
@@ -97,7 +97,7 @@ export default function UserProfileModal({ isOpen, onClose, onLogout, gameId }: 
                 الملف الشخصي
               </h2>
               <p className="text-xs sm:text-sm text-[#1C1917]/70 font-body font-bold mt-0.5">
-                تعديل الاسم واختيار شخصية الغرب الأمريكي
+                عدّل اسمك واختار شارتك
               </p>
             </div>
           </div>
@@ -125,7 +125,7 @@ export default function UserProfileModal({ isOpen, onClose, onLogout, gameId }: 
             />
             <div className="flex flex-col gap-1 min-w-0 flex-1">
               <span className="self-start text-xs sm:text-sm font-black px-4 py-1 rounded-full bg-[#F59E0B] text-[#1C1917] border-2 border-[#1C1917] shadow-xs">
-                الشخصية الرمزية المختارة
+                شارتك
               </span>
               <h3 className="text-lg sm:text-xl font-display font-black text-[#1C1917] truncate">
                 {username || 'اسم اللاعب'}
@@ -159,7 +159,7 @@ export default function UserProfileModal({ isOpen, onClose, onLogout, gameId }: 
           {/* Avatar Selector Grid */}
           <div className="flex flex-col gap-2">
             <label className="text-xs sm:text-sm font-body font-black text-[#1C1917]">
-              اختر شخصيتك الرمزية (Wild West):
+              اختار شارتك:
             </label>
             <div className="grid grid-cols-5 gap-2.5 p-3 bg-white rounded-2xl border-2.5 border-[#1C1917] shadow-inner">
               {AVATAR_LIST.map((item) => {

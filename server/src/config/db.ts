@@ -26,4 +26,20 @@ export const testDbConnection = async () => {
   }
 };
 
+/**
+ * Idempotent schema upgrades for databases created before a column existed.
+ * Safe to run on every startup.
+ */
+export const ensureSchemaUpgrades = async () => {
+  try {
+    await pool.query(`
+      ALTER TABLE games ADD COLUMN IF NOT EXISTS game_type VARCHAR(40) NOT NULL DEFAULT 'heggy_classic';
+      ALTER TABLE games ADD COLUMN IF NOT EXISTS state JSONB NOT NULL DEFAULT '{}'::jsonb;
+    `);
+    console.log('✅ Schema upgrades applied (games.game_type, games.state)');
+  } catch (err) {
+    console.error('❌ Failed to apply schema upgrades:', err);
+  }
+};
+
 export default pool;
